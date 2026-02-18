@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flex Calculator</title>
+    <link rel="stylesheet" href="flexcalc.css">
+</head>
+<div>
+    <h1>Flex Calculator v2.0</h1>
+</div>
+<div>
+    <h2>Enter your flex values:</h2>
+    <input type="number" id="flex1" placeholder="Flex 1">
+    <input type="number" id="flex2" placeholder="Flex 2">
+    <input type="number" id="flex3" placeholder="Flex 3">
+    <button onclick="calculateFlex()">Calculate</button>
+    <p id="result"></p>
+
+    <script>
+        function calculateFlex() {
+            const flex1 = parseFloat(document.getElementById('flex1').value);
+            const flex2 = parseFloat(document.getElementById('flex2').value);
+            const flex3 = parseFloat(document.getElementById('flex3').value);
+
+            if (isNaN(flex1) || isNaN(flex2) || isNaN(flex3)) {
+                document.getElementById('result').innerText = 'Please enter valid numbers for all flex values.';
+                return;
+            }
+
+            const totalFlex = flex1 + flex2 + flex3;
+            document.getElementById('result').innerText = `Total Flex: ${totalFlex}`;
+        }
+    </script>
+</div>
+<body>
+    <script src="flexcalc.js"></script>
+</body>
+</html>
